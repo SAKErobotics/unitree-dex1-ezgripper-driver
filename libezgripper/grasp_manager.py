@@ -274,11 +274,11 @@ class GraspManager:
             return current_position, self.IDLE_FORCE
         
         elif self.state == GraspState.MOVING:
-            # Follow DDS position command with MOVING_FORCE (17% from config)
+            # Follow DDS position command with MOVING_FORCE (50% from config)
             return dds_position, self.MOVING_FORCE
         
         elif self.state == GraspState.CONTACT:
-            # Hold at contact position with MOVING_FORCE (17%) during settling period
+            # Hold at contact position with MOVING_FORCE (50%) during settling period
             # This maintains the closing force until grasp is verified stable
             return self.contact_position, self.MOVING_FORCE
         
